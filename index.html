@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart of Japan Dining — Authentic Japanese Cuisine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600&family=Noto+Serif+JP:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0b09;
+  --bg-warm: #110f0b;
+  --bg-card: #1a1815;
+  --bg-card-hover: #1f1d18;
+  --cream: #f5efe0;
+  --cream-dim: #c9c2b2;
+  --gold: #c9a96e;
+  --gold-bright: #dbb97e;
+  --gold-dim: #8a7548;
+  --gold-glow: rgba(201, 169, 110, 0.12);
+  --red: #b43a3a;
+  --red-dim: rgba(180, 58, 58, 0.15);
+  --text: #e8e0d0;
+  --text-dim: #7a7368;
+  --text-muted: #4a453e;
+  --border: #2a2621;
+  --border-light: #3a352e;
+  --serif: 'Cormorant Garamond', 'Noto Serif JP', serif;
+  --sans: 'Outfit', sans-serif;
+  --jp: 'Noto Serif JP', serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::selection { background: var(--gold); color: var(--bg); }
+
+/* ═══ NOISE TEXTURE OVERLAY ═══ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ═══ NAVIGATION ═══ */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 0;
+  transition: all 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(12, 11, 9, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2.5rem;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.nav-kanji {
+  font-family: var(--jp);
+  font-size: 1.6rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.nav-name {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--cream);
+  letter-spacing: 0.08em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.25rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--cream-dim);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-reserve {
+  background: transparent;
+  color: var(--gold) !important;
+  padding: 0.55rem 1.4rem;
+  border: 1px solid var(--gold-dim);
+  border-radius: 0;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.15em !important;
+  transition: all 0.3s !important;
+}
+
+.nav-reserve:hover {
+  background: var(--gold) !important;
+  color: var(--bg) !important;
+}
+
+.nav-reserve::after { display: none !important; }
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.mobile-toggle span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--cream);
+  margin: 5px 0;
+  transition: all 0.3s;
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(201,169,110,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(180,58,58,0.04) 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-warm) 100%);
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: repeating-linear-gradient(
+    0deg, transparent, transparent 80px,
+    var(--gold) 80px, var(--gold) 81px
+  ),
+  repeating-linear-gradient(
+    90deg, transparent, transparent 80px,
+    var(--gold) 80px, var(--gold) 81px
+  );
+}
+
+.hero-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 2rem;
+}
+
+.hero-kanji {
+  font-family: var(--jp);
+  font-size: clamp(5rem, 12vw, 9rem);
+  color: var(--gold);
+  opacity: 0.15;
+  line-height: 1;
+  margin-bottom: -2rem;
+  animation: fadeIn 1.5s ease-out;
+}
+
+.hero-top {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.hero-sub-jp {
+  font-family: var(--jp);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--text-dim);
+  margin-bottom: 1.75rem;
+  letter-spacing: 0.15em;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--cream-dim);
+  max-width: 480px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.8;
+  animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2.25rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.4s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.btn-gold:hover {
+  background: var(--gold-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--gold-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--border-light);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  animation: fadeIn 1s ease-out 1s both;
+}
+
+.hero-scroll span {
+  display: block;
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  margin: 0 auto;
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ═══ SECTION SHARED ═══ */
+section { padding: 7rem 2rem; }
+
+.section-inner { max-width: 1200px; margin: 0 auto; }
+
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+
+.section-sub {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--cream-dim);
+  max-width: 550px;
+  line-height: 1.75;
+}
+
+.gold-line {
+  width: 50px;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.5rem 0;
+}
+
+/* ═══ ABOUT STRIP ═══ */
+.about-strip {
+  background: var(--bg-warm);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3rem;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.about-item h3 {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+
+.about-item p {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+/* ═══ MENU ═══ */
+#menu { background: var(--bg); }
+
+.menu-nav {
+  display: flex;
+  gap: 0;
+  margin: 2.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-tab {
+  padding: 0.85rem 1.75rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.menu-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.menu-tab.active,
+.menu-tab:hover { color: var(--gold); }
+
+.menu-tab.active::after { transform: scaleX(1); }
+
+.menu-section { display: none; }
+.menu-section.active { display: block; }
+
+.menu-section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-section-header h3 {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--cream);
+}
+
+.menu-section-header .jp {
+  font-family: var(--jp);
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--text-dim);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.menu-item {
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+
+.menu-item:hover { background: var(--bg-card); }
+
+.menu-item:nth-child(odd) { border-right: 1px solid var(--border); }
+
+.menu-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.35rem;
+}
+
+.menu-item-name {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.menu-item-price {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.menu-item-desc {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.menu-tags {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.menu-tag {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.tag-gf { background: rgba(76,175,80,0.12); color: #81c784; border: 1px solid rgba(76,175,80,0.2); }
+.tag-v { background: rgba(139,195,74,0.12); color: #aed581; border: 1px solid rgba(139,195,74,0.2); }
+.tag-vg { background: rgba(102,187,106,0.12); color: #a5d6a7; border: 1px solid rgba(102,187,106,0.2); }
+
+.menu-allergen-note {
+  margin-top: 3rem;
+  padding: 1.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+}
+
+.menu-allergen-note h4 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+
+.menu-allergen-note p {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+/* ═══ EXPERIENCE ═══ */
+#experience {
+  background: var(--bg-warm);
+  border-top: 1px solid var(--border);
+}
+
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.exp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.exp-card:hover {
+  border-color: var(--gold-dim);
+  transform: translateY(-4px);
+}
+
+.exp-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.exp-card:hover::before { opacity: 1; }
+
+.exp-icon {
+  font-size: 2rem;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+
+.exp-card h3 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+
+.exp-card p {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+
+/* ═══ HOURS & INFO ═══ */
+#info { background: var(--bg); }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.info-block h3 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.hours-day { font-weight: 400; color: var(--cream); }
+
+.hours-time {
+  font-weight: 300;
+  color: var(--text-dim);
+}
+
+.hours-closed { color: var(--red); }
+
+.info-block p {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.75;
+  margin-bottom: 0.75rem;
+}
+
+.info-block .info-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--cream-dim);
+}
+
+.info-detail-icon { color: var(--gold); flex-shrink: 0; }
+
+/* ═══ RESERVATIONS / CONTACT FORM ═══ */
+#reservations {
+  background: var(--bg-warm);
+  border-top: 1px solid var(--border);
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  margin-top: 3rem;
+}
+
+.form-info h3 {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+
+.form-info p {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.form-contact-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--cream-dim);
+}
+
+.form-contact-line .fci { color: var(--gold); font-size: 1rem; }
+
+.form-contact-line a {
+  color: var(--cream-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.form-contact-line a:hover { color: var(--gold); }
+
+.reservation-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group { margin-bottom: 1rem; }
+
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  padding: 0.8rem 1rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold-dim);
+}
+
+.form-group textarea { min-height: 90px; resize: vertical; }
+
+.form-group select option { background: var(--bg); color: var(--cream); }
+
+.form-submit {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* ═══ AI PHONE BANNER ═══ */
+.ai-banner {
+  background: linear-gradient(135deg, rgba(201,169,110,0.08), rgba(180,58,58,0.05));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  padding: 3.5rem 2rem;
+}
+
+.ai-banner-inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.ai-badge .pulse {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.ai-banner h2 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 0.75rem;
+}
+
+.ai-banner p {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.ai-phone {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.ai-phone:hover { color: var(--gold-bright); }
+
+/* ═══ FOOTER ═══ */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 3.5rem 2rem 2rem;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand .flogo {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 0.75rem;
+}
+
+.footer-brand .flogo span {
+  font-family: var(--jp);
+  color: var(--gold);
+  margin-right: 0.5rem;
+}
+
+.footer-brand p {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--text-dim);
+  line-height: 1.7;
+  max-width: 280px;
+}
+
+.footer-col h4 {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--text-dim);
+  text-decoration: none;
+  margin-bottom: 0.65rem;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--cream); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.footer-bottom a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+}
+
+.footer-bottom a:hover { color: var(--gold); }
+
+/* ═══ HIDDEN FEATURES (secret section) ═══ */
+#automation-lab {
+  background: var(--bg);
+  border-top: 2px solid var(--red);
+  display: none;
+}
+
+#automation-lab.visible { display: block; }
+
+.lab-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.lab-badge {
+  background: var(--red-dim);
+  border: 1px solid rgba(180,58,58,0.3);
+  color: var(--red);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.lab-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 1.75rem;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.lab-card:hover {
+  border-color: var(--gold-dim);
+  transform: translateY(-3px);
+}
+
+.lab-card .status {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+}
+
+.status-live { background: rgba(76,175,80,0.15); color: #81c784; border: 1px solid rgba(76,175,80,0.25); }
+.status-beta { background: rgba(255,193,7,0.12); color: #ffd54f; border: 1px solid rgba(255,193,7,0.2); }
+.status-planned { background: rgba(158,158,158,0.12); color: #9e9e9e; border: 1px solid rgba(158,158,158,0.2); }
+
+.lab-card h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.lab-card p {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.lab-card .tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tech-tag {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.45rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+/* ═══ CHATBOT PLACEHOLDER ═══ */
+.chatbot-trigger {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 56px;
+  height: 56px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 4px 20px var(--gold-glow);
+  transition: all 0.3s;
+  border: none;
+}
+
+.chatbot-trigger:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 30px var(--gold-glow);
+}
+
+.chatbot-trigger svg { width: 24px; height: 24px; fill: var(--bg); }
+
+.chatbot-window {
+  position: fixed;
+  bottom: 5.5rem;
+  right: 2rem;
+  width: 380px;
+  height: 520px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  z-index: 998;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.chatbot-window.open { display: flex; }
+
+.chatbot-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatbot-header h4 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--cream);
+}
+
+.chatbot-header h4 span { color: var(--gold); }
+
+.chatbot-close {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.chat-bot {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--cream-dim);
+  align-self: flex-start;
+}
+
+.chat-user {
+  background: var(--gold-glow);
+  border: 1px solid rgba(201,169,110,0.2);
+  color: var(--cream);
+  align-self: flex-end;
+}
+
+.chatbot-input {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 0.75rem;
+}
+
+.chatbot-input input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  padding: 0.7rem 1rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+
+.chatbot-input input:focus { outline: none; border-color: var(--gold-dim); }
+
+.chatbot-input button {
+  background: var(--gold);
+  border: none;
+  color: var(--bg);
+  padding: 0 1rem;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ═══ SCROLL ANIMATIONS ═══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(12,11,9,0.97);
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+  }
+  .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .menu-item:nth-child(odd) { border-right: none; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .form-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .features-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 0.75rem; text-align: center; }
+  .chatbot-window { width: calc(100vw - 2rem); right: 1rem; bottom: 5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <span class="nav-kanji">頂</span>
+      <span class="nav-name">Heart of Japan</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#info">Visit</a></li>
+      <li><a href="#reservations">Contact</a></li>
+      <li><a href="tel:+15135400422" class="nav-reserve">Reserve</a></li>
+    </ul>
+    <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-kanji">頂</div>
+    <p class="hero-top">Est. 2026 &mdash; Sydney, Australia</p>
+    <h1>Heart of <em>Japan</em></h1>
+    <p class="hero-sub-jp">本格的な日本料理</p>
+    <p class="hero-desc">An intimate dining experience celebrating the artistry, tradition, and soul of authentic Japanese cuisine. Every dish tells a story.</p>
+    <div class="hero-actions">
+      <a href="tel:+15135400422" class="btn btn-gold">Make a Reservation</a>
+      <a href="#menu" class="btn btn-outline">View Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span></span></div>
+</section>
+
+<!-- ═══ ABOUT STRIP ═══ -->
+<section class="about-strip">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-item reveal">
+        <h3>5</h3>
+        <p>Days a week of service</p>
+      </div>
+      <div class="about-item reveal">
+        <h3>30+</h3>
+        <p>Authentic menu selections</p>
+      </div>
+      <div class="about-item reveal">
+        <h3>24/7</h3>
+        <p>AI-powered reservations</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MENU ═══ -->
+<section id="menu">
+  <div class="section-inner">
+    <p class="section-label reveal">Our Menu</p>
+    <h2 class="section-title reveal">Crafted with care, served with <em style="font-family:var(--serif);color:var(--gold);">heart</em></h2>
+    <div class="gold-line reveal"></div>
+
+    <div class="menu-nav reveal">
+      <button class="menu-tab active" data-tab="starters">Starters</button>
+      <button class="menu-tab" data-tab="sushi">Sushi & Sashimi</button>
+      <button class="menu-tab" data-tab="mains">Main Courses</button>
+      <button class="menu-tab" data-tab="desserts">Desserts</button>
+      <button class="menu-tab" data-tab="drinks">Beverages</button>
+    </div>
+
+    <!-- STARTERS -->
+    <div class="menu-section active" id="tab-starters">
+      <div class="menu-section-header"><h3>Starters</h3><span class="jp">前菜</span></div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Edamame</span><span class="menu-item-price">$6</span></div>
+          <p class="menu-item-desc">Steamed soybeans with sea salt</p>
+          <div class="menu-tags"><span class="menu-tag tag-v">V</span><span class="menu-tag tag-gf">GF</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Gyoza</span><span class="menu-item-price">$9</span></div>
+          <p class="menu-item-desc">Pan-fried pork and vegetable dumplings</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Agedashi Tofu</span><span class="menu-item-price">$8</span></div>
+          <p class="menu-item-desc">Crispy fried tofu in savory dashi broth</p>
+          <div class="menu-tags"><span class="menu-tag tag-v">V</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Shrimp Tempura</span><span class="menu-item-price">$12</span></div>
+          <p class="menu-item-desc">Lightly battered tiger shrimp with tentsuyu dipping sauce</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Takoyaki</span><span class="menu-item-price">$9</span></div>
+          <p class="menu-item-desc">Crispy octopus balls with bonito flakes and mayo</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUSHI -->
+    <div class="menu-section" id="tab-sushi">
+      <div class="menu-section-header"><h3>Sushi & Sashimi</h3><span class="jp">寿司と刺身</span></div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Chef's Sashimi Platter</span><span class="menu-item-price">$28</span></div>
+          <p class="menu-item-desc">15 pieces of the finest seasonal fish, chef's selection</p>
+          <div class="menu-tags"><span class="menu-tag tag-gf">GF</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Salmon Nigiri</span><span class="menu-item-price">$7</span></div>
+          <p class="menu-item-desc">Two pieces of fresh Atlantic salmon over seasoned rice</p>
+          <div class="menu-tags"><span class="menu-tag tag-gf">GF</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Tuna Nigiri</span><span class="menu-item-price">$8</span></div>
+          <p class="menu-item-desc">Two pieces of bluefin tuna over seasoned rice</p>
+          <div class="menu-tags"><span class="menu-tag tag-gf">GF</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Dragon Roll</span><span class="menu-item-price">$16</span></div>
+          <p class="menu-item-desc">Shrimp tempura, avocado, unagi, and sweet eel sauce</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Rainbow Roll</span><span class="menu-item-price">$18</span></div>
+          <p class="menu-item-desc">Assorted sashimi draped over a California roll</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Vegetable Roll</span><span class="menu-item-price">$10</span></div>
+          <p class="menu-item-desc">Avocado, cucumber, pickled radish, and sesame</p>
+          <div class="menu-tags"><span class="menu-tag tag-v">V</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAINS -->
+    <div class="menu-section" id="tab-mains">
+      <div class="menu-section-header"><h3>Main Courses</h3><span class="jp">主要料理</span></div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Chicken Teriyaki</span><span class="menu-item-price">$18</span></div>
+          <p class="menu-item-desc">Grilled free-range chicken with house teriyaki, steamed rice, and seasonal vegetables</p>
+          <div class="menu-tags"><span class="menu-tag tag-gf">GF</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Tonkotsu Ramen</span><span class="menu-item-price">$16</span></div>
+          <p class="menu-item-desc">Rich 12-hour pork bone broth, chashu pork belly, soft-boiled egg, bamboo shoots, nori</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Beef Sukiyaki</span><span class="menu-item-price">$24</span></div>
+          <p class="menu-item-desc">Thinly sliced wagyu-style beef with tofu, mushrooms, and vegetables in sweet soy broth</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Grilled Miso Salmon</span><span class="menu-item-price">$22</span></div>
+          <p class="menu-item-desc">Wild-caught salmon with caramelized white miso glaze, pickled ginger, steamed rice</p>
+          <div class="menu-tags"><span class="menu-tag tag-gf">GF</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Vegetable Tempura Platter</span><span class="menu-item-price">$15</span></div>
+          <p class="menu-item-desc">Chef's selection of seasonal vegetables in signature light tempura batter</p>
+          <div class="menu-tags"><span class="menu-tag tag-v">V</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-section" id="tab-desserts">
+      <div class="menu-section-header"><h3>Desserts</h3><span class="jp">デザート</span></div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Mochi Ice Cream</span><span class="menu-item-price">$7</span></div>
+          <p class="menu-item-desc">Choose from matcha green tea, strawberry, or tropical mango</p>
+          <div class="menu-tags"><span class="menu-tag tag-v">V</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Matcha Cheesecake</span><span class="menu-item-price">$9</span></div>
+          <p class="menu-item-desc">Creamy Japanese-style cheesecake with ceremonial grade matcha</p>
+          <div class="menu-tags"><span class="menu-tag tag-v">V</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Yuzu Sorbet</span><span class="menu-item-price">$6</span></div>
+          <p class="menu-item-desc">Refreshing citrus sorbet made with fresh yuzu juice</p>
+          <div class="menu-tags"><span class="menu-tag tag-v">V</span><span class="menu-tag tag-gf">GF</span><span class="menu-tag tag-vg">VG</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEVERAGES -->
+    <div class="menu-section" id="tab-drinks">
+      <div class="menu-section-header"><h3>Beverages</h3><span class="jp">飲み物</span></div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Asahi Super Dry</span><span class="menu-item-price">$6</span></div>
+          <p class="menu-item-desc">Crisp, clean, and refreshing Japanese lager</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Sapporo Premium</span><span class="menu-item-price">$7</span></div>
+          <p class="menu-item-desc">Rich and smooth with a refined bitterness</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Kirin Ichiban</span><span class="menu-item-price">$8</span></div>
+          <p class="menu-item-desc">First-press brewing for full-bodied flavor</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">House Junmai Sake</span><span class="menu-item-price">$8</span></div>
+          <p class="menu-item-desc">Smooth and well-balanced, served warm or chilled</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Dassai 45 Junmai Daiginjo</span><span class="menu-item-price">$14</span></div>
+          <p class="menu-item-desc">Elegant and fruity premium sake with a silky finish</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Suntory Toki Highball</span><span class="menu-item-price">$12</span></div>
+          <p class="menu-item-desc">Light and effervescent — Japan's favorite whisky serve</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Hibiki Harmony</span><span class="menu-item-price">$22</span></div>
+          <p class="menu-item-desc">A masterful blend of malt and grain Japanese whiskies</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Yuzu Lemonade</span><span class="menu-item-price">$5</span></div>
+          <p class="menu-item-desc">Fresh-squeezed yuzu citrus with sparkling water</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Organic Green Tea</span><span class="menu-item-price">$3</span></div>
+          <p class="menu-item-desc">Traditional Japanese green tea, bottomless</p>
+          <div class="menu-tags"><span class="menu-tag tag-vg">VG</span><span class="menu-tag tag-gf">GF</span></div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-top"><span class="menu-item-name">Ramune Soda</span><span class="menu-item-price">$4</span></div>
+          <p class="menu-item-desc">Classic Japanese marble soda in original glass bottle</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-allergen-note reveal">
+      <h4>Allergen Information</h4>
+      <p>Our kitchen uses soy, gluten, shellfish, fish, sesame, eggs, and tree nuts. Gluten-free soy sauce (tamari) is available on request. Please inform your server of any allergies or dietary requirements — your safety is our priority. V = Vegetarian, VG = Vegan, GF = Gluten-Free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label reveal">The Experience</p>
+    <h2 class="section-title reveal">More than a meal — a journey</h2>
+    <div class="gold-line reveal"></div>
+
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <span class="exp-icon">🍶</span>
+        <h3>Sake Pairings</h3>
+        <p>Our staff can recommend the perfect sake to complement every course. From crisp junmai to fragrant daiginjo — discover your new favorite.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">🔪</span>
+        <h3>Omakase Available</h3>
+        <p>Trust our chef's creative vision with a multi-course omakase experience. Seasonal ingredients, prepared at the peak of freshness. Reserve in advance.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">🎎</span>
+        <h3>Private Dining</h3>
+        <p>Host your special occasions in our private tatami room. Customized menus, dedicated service, and an atmosphere of quiet elegance for up to 12 guests.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">🌿</span>
+        <h3>Dietary Accommodations</h3>
+        <p>Vegetarian, vegan, gluten-free, and allergy-conscious options are woven throughout our menu. Tell us your needs — we'll make it work beautifully.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">🎵</span>
+        <h3>Live Koto Evenings</h3>
+        <p>Friday and Saturday evenings feature live koto performances, adding an authentic soundtrack to your dining experience.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">🎁</span>
+        <h3>Gift Cards</h3>
+        <p>Share the Heart of Japan experience. Digital and physical gift cards available in any denomination — perfect for birthdays, anniversaries, and thank-you's.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INFO ═══ -->
+<section id="info">
+  <div class="section-inner">
+    <p class="section-label reveal">Visit Us</p>
+    <h2 class="section-title reveal">Plan your evening</h2>
+    <div class="gold-line reveal"></div>
+
+    <div class="info-grid">
+      <div class="info-block reveal">
+        <h3>Hours</h3>
+        <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">5:00 PM – 9:30 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">5:00 PM – 9:30 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">5:00 PM – 9:30 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">5:00 PM – 10:30 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">5:00 PM – 10:30 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">4:30 PM – 9:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time hours-closed">Closed</span></div>
+      </div>
+
+      <div class="info-block reveal">
+        <h3>Location</h3>
+        <div class="info-detail"><span class="info-detail-icon">◆</span><span>42 Wallaby Way, Sherman<br>Sydney, Australia</span></div>
+        <div class="info-detail"><span class="info-detail-icon">◆</span><span>Free parking behind the building</span></div>
+        <div class="info-detail"><span class="info-detail-icon">◆</span><span>Street parking also available</span></div>
+        <div class="info-detail"><span class="info-detail-icon">◆</span><span>Wheelchair accessible</span></div>
+      </div>
+
+      <div class="info-block reveal">
+        <h3>Policies</h3>
+        <p>Reservations recommended for Friday and Saturday evenings. Walk-ins welcome based on availability.</p>
+        <p>We hold tables for 15 minutes past booking time. Cancellations appreciated with 4 hours notice.</p>
+        <p><strong style="color:var(--cream);">Dress code:</strong> Smart casual. No formal attire required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AI PHONE BANNER ═══ -->
+<div class="ai-banner">
+  <div class="ai-banner-inner reveal">
+    <div class="ai-badge"><span class="pulse"></span>AI-Powered Reservations</div>
+    <h2>Reserve by phone, anytime</h2>
+    <p>Our AI dining assistant Hana is available 24/7 to help you book a table, answer menu questions, and accommodate special requests — just like speaking with a real host.</p>
+    <a href="tel:+15135400422" class="ai-phone">(513) 540-0422</a>
+  </div>
+</div>
+
+<!-- ═══ RESERVATIONS / CONTACT FORM ═══ -->
+<section id="reservations">
+  <div class="section-inner">
+    <p class="section-label reveal">Reservations & Inquiries</p>
+    <h2 class="section-title reveal">We'd love to welcome you</h2>
+    <div class="gold-line reveal"></div>
+
+    <div class="form-layout">
+      <div class="form-info reveal">
+        <h3>Get in touch</h3>
+        <p>For reservations, private events, large party bookings, or any questions — reach out through the form or contact us directly. We typically respond within a few hours.</p>
+
+        <div class="form-contact-line"><span class="fci">☎</span><a href="tel:+15135400422">(513) 540-0422</a></div>
+        <div class="form-contact-line"><span class="fci">✉</span><a href="mailto:gmail_heartofjapan.tightwad040@passinbox.com">gmail_heartofjapan.tightwad040@passinbox.com</a></div>
+        <div class="form-contact-line"><span class="fci">◆</span><span>42 Wallaby Way, Sherman, Sydney, Australia</span></div>
+
+        <p style="margin-top:1.5rem;font-size:0.85rem;color:var(--text-dim);">For fastest reservations, call our AI assistant Hana at the number above — she's available 24/7 and can book your table instantly.</p>
+      </div>
+
+      <div class="reservation-form reveal">
+        <form onsubmit="handleReservation(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="Email address" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" placeholder="Phone number">
+            </div>
+            <div class="form-group">
+              <label>Party Size</label>
+              <select>
+                <option value="" disabled selected>Guests</option>
+                <option>1 guest</option>
+                <option>2 guests</option>
+                <option>3 guests</option>
+                <option>4 guests</option>
+                <option>5 guests</option>
+                <option>6 guests</option>
+                <option>7 guests</option>
+                <option>8 guests</option>
+                <option>9+ guests (private dining)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred Date</label>
+              <input type="date">
+            </div>
+            <div class="form-group">
+              <label>Preferred Time</label>
+              <select>
+                <option value="" disabled selected>Select time</option>
+                <option>4:30 PM</option>
+                <option>5:00 PM</option>
+                <option>5:30 PM</option>
+                <option>6:00 PM</option>
+                <option>6:30 PM</option>
+                <option>7:00 PM</option>
+                <option>7:30 PM</option>
+                <option>8:00 PM</option>
+                <option>8:30 PM</option>
+                <option>9:00 PM</option>
+                <option>9:30 PM</option>
+                <option>10:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Inquiry Type</label>
+            <select>
+              <option value="" disabled selected>What can we help with?</option>
+              <option>Table reservation</option>
+              <option>Private dining inquiry</option>
+              <option>Large party (9+ guests)</option>
+              <option>Dietary / allergy question</option>
+              <option>Gift card purchase</option>
+              <option>General question</option>
+              <option>Feedback</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Special Requests</label>
+            <textarea placeholder="Allergies, celebrations, seating preferences, or any other requests..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold form-submit">Submit Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="flogo"><span>頂</span> Heart of Japan</div>
+        <p>An intimate dining experience celebrating the artistry, tradition, and soul of authentic Japanese cuisine.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#menu">Menu</a>
+        <a href="#experience">Experience</a>
+        <a href="#info">Visit Us</a>
+        <a href="#reservations">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="tel:+15135400422">Call to Reserve</a>
+        <a href="mailto:gmail_heartofjapan.tightwad040@passinbox.com">Email Us</a>
+        <a href="#">Gift Cards</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <a href="#info">Tue–Thu: 5–9:30 PM</a>
+        <a href="#info">Fri–Sat: 5–10:30 PM</a>
+        <a href="#info">Sun: 4:30–9 PM</a>
+        <a href="#info">Mon: Closed</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Heart of Japan Dining. All rights reserved.</p>
+      <div>
+        <a href="#" onclick="toggleLab();return false;" style="opacity:0.2;">◆</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ HIDDEN AUTOMATION LAB ═══ -->
+<section id="automation-lab">
+  <div class="section-inner">
+    <div class="lab-header">
+      <p class="section-label">Automation Lab</p>
+      <span class="lab-badge">Internal Only</span>
+    </div>
+    <h2 class="section-title">N8N Features & Automation Pipeline</h2>
+    <p class="section-sub">Sellable automation features for restaurant clients. Powered by Ezyscale.</p>
+    <div class="gold-line"></div>
+
+    <div class="features-grid">
+      <div class="lab-card">
+        <span class="status status-live">Live</span>
+        <h3>AI Voice Reservations</h3>
+        <p>24/7 phone agent handles bookings, availability checks, menu questions, allergens, and party size routing. Auto-syncs to Google Calendar and Postgres.</p>
+        <div class="tech-stack"><span class="tech-tag">Vapi</span><span class="tech-tag">n8n</span><span class="tech-tag">Twilio</span><span class="tech-tag">Supabase</span></div>
+      </div>
+      <div class="lab-card">
+        <span class="status status-live">Live</span>
+        <h3>Google Calendar Sync</h3>
+        <p>Every reservation auto-creates a calendar event with guest name, party size, phone number, special requests, and confirmation code.</p>
+        <div class="tech-stack"><span class="tech-tag">n8n</span><span class="tech-tag">Google Calendar API</span></div>
+      </div>
+      <div class="lab-card">
+        <span class="status status-beta">Building</span>
+        <h3>SMS Confirmations</h3>
+        <p>Automated text with reservation details and confirmation code. Enables cancel/modify by reply. Day-before reminders reduce no-shows by 40%.</p>
+        <div class="tech-stack"><span class="tech-tag">Twilio SMS</span><span class="tech-tag">n8n</span></div>
+      </div>
+      <div class="lab-card">
+        <span class="status status-beta">Building</span>
+        <h3>Modify / Cancel by Phone & SMS</h3>
+        <p>Guests call or text with confirmation code to change date/time or cancel. AI handles full conversation, updates DB and calendar automatically.</p>
+        <div class="tech-stack"><span class="tech-tag">Vapi</span><span class="tech-tag">Twilio</span><span class="tech-tag">n8n</span><span class="tech-tag">Postgres</span></div>
+      </div>
+      <div class="lab-card">
+        <span class="status status-beta">Building</span>
+        <h3>Website Chatbot</h3>
+        <p>Embedded chat widget on restaurant website. Handles same queries as phone agent — reservations, menu, allergens. Converts website visitors to bookings.</p>
+        <div class="tech-stack"><span class="tech-tag">Claude API</span><span class="tech-tag">n8n</span><span class="tech-tag">WebSocket</span></div>
+      </div>
+      <div class="lab-card">
+        <span class="status status-planned">Planned</span>
+        <h3>No-Show Prediction & Follow-up</h3>
+        <p>ML model flags high-risk no-shows based on booking patterns. Auto-sends confirmation requests 4 hours before. Frees tables faster for walk-ins.</p>
+        <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">n8n</span><span class="tech-tag">Twilio</span></div>
+      </div>
+      <div class="lab-card">
+        <span class="status status-planned">Planned</span>
+        <h3>Review Generation Engine</h3>
+        <p>Post-dining SMS asks for Google/Yelp review. Smart timing (2 hours after reservation). Detects negative sentiment and routes to manager instead.</p>
+        <div class="tech-stack"><span class="tech-tag">Twilio</span><span class="tech-tag">n8n</span><span class="tech-tag">Sentiment AI</span></div>
+      </div>
+      <div class="lab-card">
+        <span class="status status-planned">Planned</span>
+        <h3>Dynamic Menu Updates via Dashboard</h3>
+        <p>Restaurant owner updates menu/prices in a simple web dashboard → changes reflect instantly in AI agent's knowledge base. No prompt editing needed.</p>
+        <div class="tech-stack"><span class="tech-tag">Supabase</span><span class="tech-tag">React</span><span class="tech-tag">RAG</span></div>
+      </div>
+      <div class="lab-card">
+        <span class="status status-planned">Planned</span>
+        <h3>Waitlist & Queue Management</h3>
+        <p>When fully booked, AI adds guests to a smart waitlist. Auto-notifies via SMS when a table opens. Priority based on party size match and timing.</p>
+        <div class="tech-stack"><span class="tech-tag">n8n</span><span class="tech-tag">Twilio</span><span class="tech-tag">Postgres</span></div>
+      </div>
+      <div class="lab-card">
+        <span class="status status-planned">Planned</span>
+        <h3>Revenue Analytics Dashboard</h3>
+        <p>Real-time dashboard showing peak hours, popular items mentioned on calls, no-show rates, average party size trends, and revenue from AI-booked reservations.</p>
+        <div class="tech-stack"><span class="tech-tag">Supabase</span><span class="tech-tag">React</span><span class="tech-tag">Recharts</span></div>
+      </div>
+      <div class="lab-card">
+        <span class="status status-planned">Planned</span>
+        <h3>Multi-Language Voice Agent</h3>
+        <p>Hana detects caller's language and switches dynamically. Japanese, Mandarin, Korean, Spanish support. Expands restaurant reach to diverse communities.</p>
+        <div class="tech-stack"><span class="tech-tag">Vapi</span><span class="tech-tag">Deepgram</span><span class="tech-tag">GPT-4</span></div>
+      </div>
+      <div class="lab-card">
+        <span class="status status-planned">Planned</span>
+        <h3>POS Integration</h3>
+        <p>Connect to Toast, Square, Clover. AI agent sees real-time table status (seated/cleared). Knows actual availability, not just calendar slots.</p>
+        <div class="tech-stack"><span class="tech-tag">Toast API</span><span class="tech-tag">Square API</span><span class="tech-tag">n8n</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHATBOT ═══ -->
+<button class="chatbot-trigger" onclick="toggleChat()" aria-label="Open chat">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+</button>
+
+<div class="chatbot-window" id="chatWindow">
+  <div class="chatbot-header">
+    <h4><span>頂</span> Chat with Hana</h4>
+    <button class="chatbot-close" onclick="toggleChat()">&times;</button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg chat-bot">Welcome to Heart of Japan Dining! I'm Hana, your dining assistant. I can help with reservations, menu questions, allergen info, and more. How can I help you today?</div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="chatInput" placeholder="Ask about our menu, hours, reservations..." onkeypress="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<script>
+// ─── Nav scroll ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ─── Menu tabs ───
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ─── Scroll reveal ───
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ─── Smooth scroll ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    if (a.getAttribute('href') === '#') return;
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// ─── Form handler ───
+function handleReservation(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = '✓ Inquiry Sent — We\'ll be in touch!';
+  btn.style.background = '#2a6a2a';
+  btn.style.color = '#fff';
+  btn.disabled = true;
+  setTimeout(() => { btn.textContent = 'Submit Inquiry'; btn.style.background = ''; btn.style.color = ''; btn.disabled = false; }, 4000);
+}
+
+// ─── Chatbot ───
+function toggleChat() {
+  document.getElementById('chatWindow').classList.toggle('open');
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  const container = document.getElementById('chatMessages');
+  container.innerHTML += `<div class="chat-msg chat-user">${msg}</div>`;
+  input.value = '';
+  
+  // Simple response logic (placeholder for real AI integration)
+  setTimeout(() => {
+    let response = "I'd be happy to help with that! For the best experience, try calling us at (513) 540-0422 — our AI assistant Hana can handle reservations and answer questions instantly by voice.";
+    const lower = msg.toLowerCase();
+    if (lower.includes('hour') || lower.includes('open') || lower.includes('close')) {
+      response = "We're open Tuesday through Thursday 5–9:30 PM, Friday & Saturday 5–10:30 PM, and Sunday 4:30–9 PM. We're closed on Mondays.";
+    } else if (lower.includes('menu') || lower.includes('food') || lower.includes('eat')) {
+      response = "You can browse our full menu right on this page! Just scroll up to the Menu section. We have starters, sushi & sashimi, main courses, desserts, and a full beverage selection. Any specific dish you're curious about?";
+    } else if (lower.includes('allerg') || lower.includes('gluten') || lower.includes('vegetar') || lower.includes('vegan')) {
+      response = "We take dietary needs seriously. We offer gluten-free options (sashimi, rice dishes, tamari soy sauce), vegetarian dishes (tempura, tofu, veggie rolls), and can modify many items for vegan guests. Please let your server know about any allergies when you arrive.";
+    } else if (lower.includes('reserv') || lower.includes('book') || lower.includes('table')) {
+      response = "You can make a reservation right now by calling (513) 540-0422 — our AI assistant Hana is available 24/7! Or fill out the form on this page and we'll confirm within a few hours.";
+    } else if (lower.includes('park')) {
+      response = "Free parking is available in our lot behind the building. Street parking is also available. We're located at 42 Wallaby Way, Sherman, Sydney.";
+    } else if (lower.includes('price') || lower.includes('cost') || lower.includes('expensive')) {
+      response = "Our starters range from $6–$12, sushi & sashimi from $7–$28, and main courses from $15–$24. Check the full menu above for all prices!";
+    } else if (lower.includes('private') || lower.includes('event') || lower.includes('party')) {
+      response = "We have a private tatami room that seats up to 12 guests. For private dining or events of 9+ people, please fill out the contact form or call us to speak with our manager directly.";
+    }
+    container.innerHTML += `<div class="chat-msg chat-bot">${response}</div>`;
+    container.scrollTop = container.scrollHeight;
+  }, 600);
+  container.scrollTop = container.scrollHeight;
+}
+
+// ─── Hidden lab toggle ───
+function toggleLab() {
+  const lab = document.getElementById('automation-lab');
+  lab.classList.toggle('visible');
+  if (lab.classList.contains('visible')) {
+    lab.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+</script>
+
+</body>
+</html>
